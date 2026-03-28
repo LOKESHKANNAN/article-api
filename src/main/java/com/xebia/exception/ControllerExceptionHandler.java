@@ -31,4 +31,14 @@ public class ControllerExceptionHandler {
 				request.getDescription(false));
 		return new ResponseEntity<ErrorMessage>(message, HttpStatus.NOT_FOUND);
 	}
+
+	@ExceptionHandler(TokenRefreshException.class)
+	public ResponseEntity<ErrorMessage> TokenRefreshException(TokenRefreshException exception, WebRequest request){
+		ErrorMessage message = new ErrorMessage(
+				HttpStatus.FORBIDDEN.value(),
+				new Date(),
+				exception.getMessage(),
+				request.getDescription(false));
+		return new ResponseEntity<ErrorMessage>(message, HttpStatus.FORBIDDEN);
+	}
 }
